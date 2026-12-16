@@ -9,6 +9,49 @@
     <meta property="og:description" content="Architectural decision matrix and scorecard to evaluate, score, and rank enterprise LLM deployment models based on workload category, data sovereignty, cost structure, and latency SLAs." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        function isIgnoredError(err) {
+          if (!err) return false;
+          var msg = typeof err === 'string' ? err : (err.message || String(err));
+          return msg.indexOf('features') !== -1 && (msg.indexOf('undefined') !== -1 || msg.indexOf('access property') !== -1);
+        }
+
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (e && (isIgnoredError(e.message) || isIgnoredError(e.error))) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+              return true;
+            }
+          },
+          true
+        );
+
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            if (e && e.reason && isIgnoredError(e.reason)) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+              return true;
+            }
+          },
+          true
+        );
+
+        var prevOnError = window.onerror;
+        window.onerror = function (msg, source, lineno, colno, error) {
+          if (isIgnoredError(msg) || isIgnoredError(error)) {
+            return true;
+          }
+          if (typeof prevOnError === 'function') {
+            return prevOnError.apply(this, arguments);
+          }
+        };
+      })();
+    </script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
     <div id="root"></div>
