@@ -6,7 +6,6 @@ import {
   Zap,
   DollarSign,
   Cpu,
-  Layers,
   Sparkles,
   CheckCircle2,
   XCircle,
@@ -494,8 +493,12 @@ ${
       {/* Top Enterprise App Bar */}
       <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400">
-            <Layers className="w-5 h-5" />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden shrink-0 border border-slate-700/70 bg-black shadow-md shadow-blue-950/40">
+            <img
+              src="/assets/aistudio/1-Gemini_Generated_Image_ded4529601ad2bce__1__b106c35b.jpg"
+              alt="Enterprise LLM Workload Selection Matrix icon"
+              className="w-full h-full object-cover scale-[1.34]"
+            />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
